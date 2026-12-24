@@ -6,6 +6,7 @@ on:
     - cron: '17 */3 * * *'
   workflow_dispatch:
   push:
+    branches: [main]
     paths: ['.github/workflows/stars.yml']
 permissions:
   contents: write
@@ -15,13 +16,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Read public stargazers
+      - name: Publish stars only on star-data
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -eo pipefail
+          set -euo pipefail
           gh api --paginate "repos/$GITHUB_REPOSITORY/stargazers?per_page=100" | jq -sc 'add | map({id,login})' > stars.json
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add stars.json
-          git diff --cached --quiet || (git commit -m "Refresh community constellation" && git push)
+          blob=$(git hash-object -w stars.json)
+          tree=$(printf '100644 blob %s\tstars.json\n' "$blob" | git mktree)
+          parents=()
+          if git ls-remote --exit-code origin refs/heads/star-data >/dev/null; then
+            git fetch --depth=1 origin refs/heads/star-data
+            if [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$tree" ]; then exit 0; fi
+            parents=(-p FETCH_HEAD)
+          fi
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Refresh community constellation")
+          git push origin "$commit:refs/heads/star-data"
