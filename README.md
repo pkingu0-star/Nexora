@@ -24,3 +24,10 @@ Every current public GitHub stargazer gets a golden star at a position derived f
 
 Planet textures now use domain seeds. Explore also searches descriptions.
 
+## v0.3 · Mission control
+
+Open Universe to explore. AI guide is an offline bilingual naive Bayes topic classifier. Discover accepts ASCII domains with DNS A records. Added links are untrusted. Ownership requires a TXT challenge and allows a hue change. Keep the private proof in browser storage. Fossils shows up to 100 events. Run Check DNS twice at least 24 hours apart with NXDOMAIN each time to mark a black hole. Check again after DNS recovery to restore it. DNS does not measure HTTP availability.
+
+Local mode keeps discoveries on this device. Shared mode polls the Supabase Edge Function every ten seconds while visible. Domains, pseudonymous pilot IDs and activity are public in shared mode. First discovery is the first successful database insert. Aliases are not authenticated identities. DNS queries use Google Public DNS. Rate limits are basic and intended for a prototype.
+
+To deploy a fresh environment, apply the SQL migration in supabase/migrations, deploy the universe function with its config, and set endpoint in universe.js to its public HTTPS URL. The server uses Supabase-provided environment secrets. Never place a service key in browser code. Import the GitHub repository in Vercel as a static project.

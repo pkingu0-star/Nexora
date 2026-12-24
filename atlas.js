@@ -17,9 +17,9 @@ const worlds=[
 ['CERN','home.cern','Science','Explore particle physics.',207],
 ['Dribbble','dribbble.com','Design','Discover visual design inspiration.',330]]
 let data={energy:{},log:[]},id=0
-try{data=JSON.parse(localStorage.nexora||'null')||data;id=data.log[0]?.id??0}catch{}
+try{data=JSON.parse(localStorage.nexora||'null')||data;id=data.log[0]?.id??0;if(!worlds[id])id=0}catch{}
 function record(action){
- data.log.unshift({id,action,time:Date.now()});data.log.length=Math.min(100,data.log.length)
+ data.log.unshift({id,domain:worlds[id][1],action,time:Date.now()});data.log.length=Math.min(100,data.log.length)
  try{localStorage.nexora=JSON.stringify(data)}catch{$('#log').textContent='Log (session)'}
 }
 function show(){
@@ -32,13 +32,13 @@ function show(){
  $('aside').textContent='Planet '+String(id+1).padStart(2,'0')+' / '+worlds.length
 }
 let start=0,rotation=0
-function jump(j){id=(j+worlds.length)%worlds.length;start=performance.now();record('Arrived');show();$('dialog').close()}
-function feed(action){data.energy[id]=Math.min(12,(data.energy[id]||0)+1);record(action);show()}
+function jump(j){if(!worlds[(j+worlds.length)%worlds.length])return;id=(j+worlds.length)%worlds.length;start=performance.now();record('Arrived');integrate();if(!details())change(active(),'add').catch(()=>{});$('dialog').close()}
+function feed(action){if(details()?.dead)return;if(endpoint){change(active(),"energy").catch(()=>launch.textContent="Sync failed");record(action);return}data.energy[id]=Math.min(12,(data.energy[id]||0)+1);record(action);show();change(active(),"energy")}
 $('#boost').onclick=()=>feed('Energized')
 $('#visit').onclick=()=>{feed('Visited');window.open('https://'+worlds[id][1],'_blank','noopener,noreferrer')}
 $('#prev').onclick=()=>jump(id-1);$('#next').onclick=()=>jump(id+1)
 $('#warp').onclick=()=>jump(id+1+Math.floor(Math.random()*(worlds.length-1)))
-onkeydown=e=>{if(!$('dialog').open){if(e.key==='ArrowLeft')jump(id-1);if(e.key==='ArrowRight')jump(id+1)}}
+onkeydown=e=>{if(!document.querySelector('dialog[open]')){if(e.key==='ArrowLeft')jump(id-1);if(e.key==='ArrowRight')jump(id+1)}}
 function panel(history){
  let field=$('input'),list=$('#list')
  $('h2').textContent=history?'Flight log':'Explore planets'
@@ -46,7 +46,7 @@ function panel(history){
  field.oninput=()=>{
  list.replaceChildren()
  for(let item of history?data.log:worlds.map((_,id)=>({id}))){
- let w=worlds[item.id]
+ let w=worlds[item.id];if(!w||item.domain&&w[1]!==item.domain)continue
  if(!w.slice(0,4).join(' ').toLowerCase().includes(field.value.toLowerCase()))continue
  let b=document.createElement('button')
  b.textContent=w[0]+' · '+(history?item.action+' '+new Date(item.time).toLocaleString():w[2])
@@ -61,6 +61,11 @@ show()
 // Project a turbulent surface onto the visible hemisphere.
 const cache=new Map()
 function planet(j){
+ if(typeof details==='function'&&details(worlds[j][1])?.dead){
+ const hole=document.createElement('canvas');hole.width=hole.height=320
+ const g=hole.getContext('2d');g.fillStyle='black';g.strokeStyle='#ffad5c';g.lineWidth=7;g.beginPath();g.arc(160,160,155,0,7);g.fill();g.stroke();return hole
+ }
+ if(cache.size>24)cache.delete(cache.keys().next().value)
  if(cache.has(j))return cache.get(j)
  const c=document.createElement('canvas');c.width=c.height=640
  const g=c.getContext('2d'),im=g.createImageData(640,640)

@@ -1,0 +1,2 @@
+[functions.universe]
+verify_jwt = false
