@@ -1,0 +1,22 @@
+#mapOpen{color:#86f7e2}
+#galaxy{width:min(900px,95vw);max-height:94dvh;background:radial-gradient(ellipse at 31% 65%,#172950,#090e21 66%);padding:24px}
+#galaxy form{float:right}#galaxy h2{margin:5px 0 14px;font-size:30px;letter-spacing:-1px}
+#galaxy button{padding:9px 14px}#galaxy button[aria-pressed=true]:not(.orb){border-color:#77e8d2;color:#77e8d2}
+.tools,#controls,#paging:not([hidden]){display:flex;align-items:center;gap:8px}
+.tools input{min-width:0;flex:1;margin:0;padding:10px}
+#chart{display:grid;grid-template-columns:60% 1fr;align-items:center;gap:10px}
+#orbits{position:relative;aspect-ratio:1;margin:2%;background:radial-gradient(circle,#7cfdeb33,transparent 22%)}
+#orbits:before,#orbits:after{content:'';position:absolute;border:1px dashed #89d9ff40;border-radius:50%;inset:9%;pointer-events:none}
+#orbits:after{inset:28%}
+#core,.orb{position:absolute;transform:translate(-50%,-50%);text-align:center}
+#core{top:50%;left:50%;white-space:pre-line;color:#8efae9;font:13px monospace}
+#galaxy .orb{z-index:1;border:none;background:none;width:20%;font-size:12px;padding:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orb:before{display:block;content:'';margin:8px auto 5px;border-radius:50%;width:24px;height:24px;background:radial-gradient(circle at 30% 22%,white,var(--tint) 26%,#03081b 78%);box-shadow:0 0 12px var(--tint)}
+.orb.dark:before{background:black;box-shadow:0 0 8px orange}
+.orb[aria-pressed=true]:before,.orb:hover:before{outline:1px solid white;outline-offset:4px}
+#readout{padding:12px;overflow-wrap:anywhere;min-width:0}#readout h3{font-size:27px;margin:8px 0}
+#feed{max-height:180px;overflow:auto;margin-top:22px}#feed button{width:100%;font-size:12px;text-align:left;margin:5px 0}
+#paging{justify-content:center}
+@media(max-width:760px){#chart{display:block}#galaxy{padding:14px}#orbits{max-width:430px;margin:auto}#galaxy button{padding:8px}#galaxy .orb{font-size:10px}.orb:before{width:17px;height:17px}#readout h3{font-size:21px}#controls{margin-top:8px}#log{font-size:0}#log:before{content:'Log';font-size:12px}#mapOpen{padding:7px 4px}header{gap:4px}header b{font-size:12px}}
+@media(max-width:370px){header svg{display:none}#galaxy .orb{font-size:9px}}
+@media(min-width:761px) and (max-height:750px){#galaxy{padding:15px 22px}#galaxy h2{font-size:23px;margin:2px 0 7px}#orbits{width:min(95%,max(350px,calc(94dvh - 155px)));margin:0 auto}#feed{max-height:125px}}

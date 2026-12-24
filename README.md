@@ -31,3 +31,7 @@ Open Universe to explore. AI guide is an offline bilingual naive Bayes topic cla
 Local mode keeps discoveries on this device. Shared mode polls the Supabase Edge Function every ten seconds while visible. Domains, pseudonymous pilot IDs and activity are public in shared mode. First discovery is the first successful database insert. Aliases are not authenticated identities. DNS queries use Google Public DNS. Rate limits are basic and intended for a prototype.
 
 To deploy a fresh environment, apply the SQL migration in supabase/migrations, deploy the universe function with its config, and set endpoint in universe.js to its public HTTPS URL. The server uses Supabase-provided environment secrets. Never place a service key in browser code. Import the GitHub repository in Vercel as a static project.
+
+## v0.4 · Galaxy map
+
+Press M or open Map. Select a planet to inspect it, save it on this browser, or jump to it. Search by domain, name or sector. Activity lists the latest twelve shared events. Select one to locate its planet. Each map page holds sixteen destinations.
