@@ -35,7 +35,7 @@ let start=0,rotation=0
 function jump(j){if(!worlds[(j+worlds.length)%worlds.length])return;id=(j+worlds.length)%worlds.length;start=performance.now();record('Arrived');integrate();if(!details())change(active(),'add').catch(()=>{});$('dialog').close()}
 function feed(action){if(details()?.dead)return;if(endpoint){change(active(),"energy").catch(()=>launch.textContent="Sync failed");record(action);return}data.energy[id]=Math.min(12,(data.energy[id]||0)+1);record(action);show();change(active(),"energy")}
 $('#boost').onclick=()=>feed('Energized')
-$('#visit').onclick=()=>{feed('Visited');window.open('https://'+worlds[id][1],'_blank','noopener,noreferrer')}
+$('#visit').onclick=()=>{if(id>=16&&!confirm('Open unverified community site https://'+active()+' in a new tab?'))return;feed('Visited');window.open('https://'+worlds[id][1],'_blank','noopener,noreferrer')}
 $('#prev').onclick=()=>jump(id-1);$('#next').onclick=()=>jump(id+1)
 $('#warp').onclick=()=>jump(id+1+Math.floor(Math.random()*(worlds.length-1)))
 onkeydown=e=>{if(!document.querySelector('dialog[open]')){if(e.key==='ArrowLeft')jump(id-1);if(e.key==='ArrowRight')jump(id+1)}}

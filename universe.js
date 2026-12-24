@@ -1,4 +1,4 @@
-const endpoint='' // Set to the public Supabase function URL after deployment.
+const endpoint='https://xsjivrquhxchkuluibjh.supabase.co/functions/v1/universe'
 const storageKey=endpoint?'nexoraCloud':'nexoraLocal'
 const station=document.createElement('dialog'),launch=document.createElement('button')
 launch.id='station';launch.textContent=endpoint?'Connecting…':'✦ Universe · Local'
@@ -7,14 +7,18 @@ station.innerHTML=`<form method="dialog"><button style="float:right">×</button>
 <small>Mission control / 0.3</small><h2>Universe</h2><p id="pilot"></p>
 <div id="actions"></div><p id="notice" role="status"></p><section></section>`
 const section=station.querySelector('section'),notice=$('#notice')
+if(endpoint)data.energy={}
 let model={rows:[],events:[]},pilot='Pilot-'+crypto.randomUUID().slice(0,8),syncing=false
 try{model=JSON.parse(localStorage[storageKey]||'null')||model;pilot=localStorage.nexoraPilot||pilot;localStorage.nexoraPilot=pilot}catch{}
 function saveModel(){try{localStorage[storageKey]=JSON.stringify(model)}catch{notice.textContent='Storage unavailable'}}
 function active(){return worlds[id][1]}
-function details(d=active()){return model.rows.find(r=>r.domain===d)}
+let indexed=new Map()
+function details(d=active()){return indexed.get(d)}
 function integrate(){
+ indexed=new Map(model.rows.map(r=>[r.domain,r]))
+ const byDomain=new Map(worlds.map((w,j)=>[w[1],j]))
  for(let row of model.rows){
- let j=worlds.findIndex(w=>w[1]===row.domain)
+ let j=byDomain.get(row.domain)??-1
  if(j<0)j=worlds.push([row.domain.split('.')[0],row.domain,'Frontier','Community discovery. Check the address before leaving Nexora.',hash(row.domain)%360])-1
  if(row.hue!=null&&row.hue!==worlds[j][4]){worlds[j][4]=row.hue;cache.delete(j)}
  if(endpoint)data.energy[j]=Math.min(row.energy,12)
@@ -46,7 +50,7 @@ async function refresh(){
  syncing=true
  try{
  let snap=await api()
- while(snap.rows.length%500===0&&snap.rows.length){let page=await api('?offset='+snap.rows.length);if(!page.rows.length)break;snap.rows.push(...page.rows)}
+ while(snap.rows.length%500===0&&snap.rows.length&&snap.rows.length<100000){let page=await api('?offset='+snap.rows.length);if(!page.rows.length)break;snap.rows.push(...page.rows)}
  if(model.events[0]?.id&&model.events[0].id!==snap.events[0]?.id)burst=performance.now()+3000
  model=snap;saveModel();integrate();launch.textContent='● Universe · Shared'
  if(station.open&&view==='Events')events()
