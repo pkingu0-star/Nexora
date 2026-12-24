@@ -20,7 +20,7 @@ This prototype uses local activity only. Shared evolution and multiplayer are fu
 
 [Explore Nexora](https://pkingu0-star.github.io/Nexora/)
 
-Every current public GitHub stargazer gets a golden star at a position derived from their GitHub ID. Open ★ to see profiles and sync status. The browser checks the public GitHub API on load and every five minutes while visible. Unstarring removes the star after sync. If requests fail or are rate limited, the last successful snapshot stays visible. No access token required.
+Every current public GitHub stargazer gets a golden star at a position derived from their GitHub ID. Open ★ to see profiles and sync status. GitHub Actions refreshes stars.json on a star and every three hours. The browser checks the public snapshot on load and every five minutes while visible. Unstarring removes the star after sync. If requests fail or are rate limited, the last successful snapshot stays visible. No access token required.
 
 Planet textures now use domain seeds. Explore also searches descriptions.
 
