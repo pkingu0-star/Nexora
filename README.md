@@ -50,3 +50,15 @@ Chat (T) is public to pilots in the flight channel. Nexora holds up to 50 lines 
 
 Within 28 units of a planet the ship brakes. Accept to view its atlas entry or decline to continue flying. Leave the 42-unit zone to rearm the prompt.
 
+## Licensing
+
+Required Notice: Copyright © 2026 Evelin (pkingu0-star). https://github.com/pkingu0-star/Nexora
+
+Choose the license that covers your use of this version of NEXORA.
+
+- **[PolyForm Noncommercial 1.0.0](LICENSE.md)** covers the purposes it permits, including noncommercial use, without a commercial fee. Preserve the required notice and pass along the terms or their official URL when distributing copies.
+- **[NEXORA Commercial License](COMMERCIAL-LICENSE.md)** requires prior written approval and an agreement with Evelin for commercial uses outside PolyForm. The default royalty is **10% of gross commercial revenue attributable to NEXORA**, with quarterly reporting. Different pricing requires written agreement.
+
+To request a private contact channel, [open a GitHub issue](https://github.com/pkingu0-star/Nexora/issues/new?title=Commercial%20licensing%20inquiry) and mention @pkingu0-star. Keep personal and financial information out of public issues.
+
+These terms apply from this licensing change onward. For older versions, check the license supplied with the relevant commit. This change does not revoke prior grants. Third-party components retain their own terms.
