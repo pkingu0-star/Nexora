@@ -111,6 +111,7 @@
   }
   if(t-last>220){share();last=t}
   pilots.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id))
+  if(me.score>0 && me.score!==me.sentScore){me.sentScore=me.score;window.dispatchEvent(new CustomEvent('nx8score',{detail:me.score}))}
   hud.textContent=(ready?'LIVE '+pilots.length:'SOLO')+' · '+Math.max(0,Math.ceil(left/1000))+'s · HP '+me.hp+' · '+me.score+' pts'
   board.textContent=pilots.map(p=>(p===me?'YOU':p.nick+'·'+p.id.slice(0,3))+'  '+p.score).join('   /   ')
   g.clearRect(0,0,1080,720);g.fillStyle='#b3ceff99'
