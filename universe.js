@@ -4,7 +4,7 @@ const station=document.createElement('dialog'),launch=document.createElement('bu
 launch.id='station';launch.textContent=endpoint?'Connecting…':'✦ Universe · Local'
 document.body.append(station,launch)
 station.innerHTML=`<form method="dialog"><button style="float:right">×</button></form>
-<small>Mission control / 0.5</small><h2>Universe</h2><p id="pilot"></p>
+<small>Mission control / 0.6</small><h2>Universe</h2><p id="pilot"></p>
 <div id="actions"></div><p id="notice" role="status"></p><section></section>`
 const section=station.querySelector('section'),notice=$('#notice')
 if(endpoint)data.energy={}

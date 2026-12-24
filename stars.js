@@ -3,7 +3,7 @@ const starButton=document.createElement('button')
 starButton.id='stars'
 document.querySelector('header').append(starButton)
 const starPanel=document.createElement('dialog')
-starPanel.innerHTML='<form method="dialog"><button style="float:right">×</button></form><small>NEXORA / 0.5</small><h2>Community stars</h2><p></p><a target="_blank" rel="noopener" style="color:#80f5df" href="'+repo+'">★ Star Nexora on GitHub ↗</a><div style="max-height:40vh;overflow:auto;margin-top:18px"></div>'
+starPanel.innerHTML='<form method="dialog"><button style="float:right">×</button></form><small>NEXORA / 0.6</small><h2>Community stars</h2><p></p><a target="_blank" rel="noopener" style="color:#80f5df" href="'+repo+'">★ Star Nexora on GitHub ↗</a><div style="max-height:40vh;overflow:auto;margin-top:18px"></div>'
 document.body.append(starPanel)
 let stars=[],last=0,busy=false,burst=0
 try{let cached=JSON.parse(localStorage.nexoraStars);stars=cached.stars;last=cached.last}catch{}

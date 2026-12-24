@@ -41,3 +41,12 @@ Press M or open Map. Select a planet to inspect it, save it on this browser, or 
 Select Fly. Drag or use arrows to steer, W/S for thrust, A/D for lateral movement, Shift to boost and Space to brake. Touch controls support steering and thrust. Regroup returns to the meeting area. Open the online counter to locate a pilot. Atlas opens the nearest planet.
 
 Flight shares a temporary random callsign, position and orientation via a public Supabase Realtime broadcast channel while the flight tab is visible. No flight history is written by Nexora. Messages are untrusted, callsigns are unauthenticated and each client displays up to 48 peers. Connections depend on the project quota. Inactive pilots expire after six seconds.
+
+## v0.6 · Pilot lounge
+
+Fly opens the shipyard for new pilots. Ship changes the nickname, hull and paint locally. The four characters shown beside a name identify a temporary session. Anyone can pick a nickname. These are not verified accounts.
+
+Chat (T) is public to pilots in the flight channel. Nexora holds up to 50 lines in memory until you exit flight. Click another pilot’s name in chat to mute or unmute that session. Avoid sharing sensitive information. The 160-character cap and cooldown are client-side controls, not server moderation.
+
+Within 28 units of a planet the ship brakes. Accept to view its atlas entry or decline to continue flying. Leave the 42-unit zone to rearm the prompt.
+

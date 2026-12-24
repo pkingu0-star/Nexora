@@ -14,3 +14,20 @@
 #throttle button{touch-action:none;user-select:none;padding:18px;color:aquamarine}
 @media(max-width:760px){#hint{font-size:0}#hint:after{content:'Drag to steer · Hold ▲ or ▼ to fly';font-size:12px}.hud{gap:4px}.hud button{padding:8px;font-size:12px}#flight small{font-size:10px}#flight strong{font-size:13px}}
 @media(max-width:460px){footer{gap:6px}footer button{padding:9px 7px}}
+#custom6{margin-left:auto}#crew{margin-left:0}
+.console6{position:absolute;z-index:5;background:linear-gradient(145deg,#14253cfa,#090e22fa);border:1px solid #93dad84d;box-shadow:0 16px 70px #000a;border-radius:20px;padding:22px;max-height:88dvh;overflow:auto;overflow-wrap:anywhere;width:min(410px,94vw);top:50%;left:50%;transform:translate(-50%,-50%)}
+.console6 h2{margin:12px 0}.console6 p{font-size:13px}
+#hangar label{display:block;color:#b2c7da;font-size:13px;margin:12px 0}
+#hangar select{padding:10px;border-radius:10px;width:100%;background:#10182b;color:white;margin-top:6px}
+#paints{display:flex;gap:12px;margin:19px 4px}
+#paints button{border-radius:50%;width:29px;height:29px;padding:0}
+#paints button[aria-pressed=true]{outline:2px solid white;outline-offset:3px}
+#radio{left:auto;right:3%;top:16%;transform:none;max-height:80dvh;width:min(350px,94vw);padding:16px}
+#hideRadio{float:right;padding:5px 12px}
+#lines{height:clamp(85px,32vh,320px);overflow:auto;font-size:14px}
+#lines div{padding:6px 0;border-top:1px solid #ffffff19}
+#lines button{font-size:12px;display:block;padding:4px 0;background:transparent;border:0}
+#speak{display:flex;gap:6px;margin-top:10px}#speak input{min-width:0;margin:0;padding:10px}
+#warning6{font-size:12px;color:#ffda89}
+@media(max-width:680px){.hud{flex-wrap:wrap;top:2%}.hud>div{width:100%;display:flex;justify-content:space-between}#custom6{margin:0}#flight .hud strong{margin:0}#radio{top:14%}#flight .hud button{padding:7px}}
+#speak button{flex:none;white-space:nowrap;padding:9px 12px}#speak input{flex:1}
