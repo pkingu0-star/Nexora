@@ -14,4 +14,13 @@ Open **index.html** in a modern browser. No installation or build required.
 ## Development
 Serve this directory with any static server. The Canvas renderer projects procedural noise onto shaded spheres and caches each surface. Add entries to worlds in atlas.js at the end to preserve saved planet IDs.
 
-This prototype uses local activity only. Shared evolution, GitHub event integration and multiplayer are future ideas.
+This prototype uses local activity only. Shared evolution and multiplayer are future ideas.
+
+## v0.2 · Community stars
+
+[Explore Nexora](https://pkingu0-star.github.io/Nexora/)
+
+Every current public GitHub stargazer gets a golden star at a position derived from their GitHub ID. Open ★ to see profiles and sync status. The browser checks the public GitHub API on load and every five minutes while visible. Unstarring removes the star after sync. If requests fail or are rate limited, the last successful snapshot stays visible. No access token required.
+
+Planet textures now use domain seeds. Explore also searches descriptions.
+
