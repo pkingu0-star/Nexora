@@ -22,13 +22,9 @@ async function syncStars(){
  busy=true
  try{
  let all=new Map()
- for(let page=1;;page++){
- let res=await fetch('https://api.github.com/repos/pkingu0-star/Nexora/stargazers?per_page=100&page='+page,{signal:AbortSignal.timeout(12000)})
+ let res=await fetch('https://raw.githubusercontent.com/pkingu0-star/Nexora/main/stars.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
  if(!res.ok)throw Error()
- let batch=await res.json()
- for(let {id,login} of batch)all.set(id,{id,login})
- if(batch.length<100)break
- }
+ for(let {id,login} of await res.json())all.set(id,{id,login})
  let old=new Set(stars.map(s=>s.id))
  if([...all.keys()].some(k=>!old.has(k)))burst=performance.now()+3000
  stars=[...all.values()];last=Date.now()
