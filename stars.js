@@ -22,7 +22,7 @@ async function syncStars(){
  busy=true
  try{
  let all=new Map()
- let res=await fetch('https://raw.githubusercontent.com/pkingu0-star/Nexora/main/stars.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
+ let res=await fetch('https://raw.githubusercontent.com/pkingu0-star/Nexora/star-data/stars.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
  if(!res.ok)throw Error()
  for(let {id,login} of await res.json())all.set(id,{id,login})
  let old=new Set(stars.map(s=>s.id))
