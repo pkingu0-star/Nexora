@@ -1,0 +1,14 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora · Internet Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#040613;color:white;font:15px system-ui;overflow:hidden}canvas{position:fixed;inset:0;touch-action:none;cursor:grab}
+header,footer,aside,main{position:fixed}header,footer{left:4%;right:4%;display:flex;align-items:center;gap:12px}header{top:4%}b{letter-spacing:5px;font-size:20px}svg{width:42px;color:#80fbee}
+button,input,dialog{color:white;background:#101528ed;border:1px solid #ffffff26;border-radius:14px;padding:13px 18px;font:inherit}button{cursor:pointer}button:hover,input:focus{border-color:aquamarine}header button:first-of-type{margin-left:auto}main{left:5%;top:30%;width:26%;pointer-events:none}small,aside,em{font:12px monospace;letter-spacing:2px;color:#76f4dc;text-transform:uppercase}h1{font-size:clamp(38px,5vw,86px);letter-spacing:-.055em;margin:10px 0}p{color:#b6bfd5;line-height:1.6}main button{pointer-events:auto;margin:6px 5px 0 0}.bright{background:#80f5df;color:#041519;font-weight:650}footer{bottom:5%;justify-content:center}aside{bottom:7%;left:5%}dialog{width:min(440px,94vw);padding:22px}dialog::backdrop{background:#020417bb;backdrop-filter:blur(8px)}input,#list button{width:100%;margin-top:6px;text-align:left}#list{max-height:48vh;overflow:auto}em{float:right;font-size:10px}#close{float:right}#meter{display:flex;gap:4px;margin:20px 0 8px}i{width:18px;height:4px;background:#ffffff30}#info{font:13px monospace;color:#abc} 
+@media(max-width:760px){header{gap:6px}b{font-size:14px;letter-spacing:2px}svg{width:30px}button{padding:10px;font-size:13px}main{top:auto;bottom:13%;width:92%}p{margin:5px 0;font-size:13px}h1{margin:2px 0;font-size:35px}aside{display:none}footer{bottom:3%}#meter{margin:8px 0}header button{padding:9px}}
+</style>
+<canvas></canvas>
+<header><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="25" ry="6" transform="rotate(-35 24 24)"/></svg><b>NEXORA</b><button id="search">⌕ Explore</button><button id="log">Flight log</button></header>
+<main><small id="sector"></small><h1></h1><div id="info"></div><p id="about"></p><div id="meter"></div><small id="power"></small><br><br><button class="bright" id="visit">Visit site ↗</button><button id="boost">✧ Energize</button></main>
+<aside></aside><footer><button id="prev" aria-label="Previous">←</button><button id="warp">✦ Random jump</button><button id="next" aria-label="Next">→</button></footer>
+<dialog><button id="close">×</button><h2></h2><input placeholder="Search planets or sectors" aria-label="Search"><div id="list"></div></dialog>
+<script src="atlas.js"></script></html>
