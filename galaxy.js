@@ -2,7 +2,7 @@
  const modal=document.createElement('dialog')
  modal.id='galaxy'
  modal.innerHTML=`<form method="dialog"><button aria-label="Close map">×</button></form>
- <small>NEXORA / 0.4</small><h2>Galaxy map</h2>
+ <small>NEXORA / 0.5</small><h2>Galaxy map</h2>
  <div class="tools"><input type="search" placeholder="Find a planet or sector" aria-label="Filter map"><button id="saved">♡ Saved</button><button id="pulse">Activity</button></div>
  <div id="chart"><div id="orbits"><div id="core"></div></div><div id="readout"><small id="mapLabel"></small><h3></h3><p></p><div id="controls"><button class="bright">Jump →</button><button id="pin">♡ Save</button></div><div id="feed"></div></div></div>
  <div id="paging"><button aria-label="Previous page">←</button><span></span><button aria-label="Next page">→</button></div>`
@@ -76,3 +76,4 @@
  document.addEventListener('keydown',e=>{if(e.key==='m'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!document.querySelector('dialog[open]'))launchMap.click()})
  setInterval(()=>{let next=worlds.length+'-'+model.events[0]?.id;if(modal.open&&next!==stamp){stamp=next;paint()}},1500)
 })()
+

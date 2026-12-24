@@ -35,3 +35,9 @@ To deploy a fresh environment, apply the SQL migration in supabase/migrations, d
 ## v0.4 · Galaxy map
 
 Press M or open Map. Select a planet to inspect it, save it on this browser, or jump to it. Search by domain, name or sector. Activity lists the latest twelve shared events. Select one to locate its planet. Each map page holds sixteen destinations.
+
+## v0.5 · Free flight
+
+Select Fly. Drag or use arrows to steer, W/S for thrust, A/D for lateral movement, Shift to boost and Space to brake. Touch controls support steering and thrust. Regroup returns to the meeting area. Open the online counter to locate a pilot. Atlas opens the nearest planet.
+
+Flight shares a temporary random callsign, position and orientation via a public Supabase Realtime broadcast channel while the flight tab is visible. No flight history is written by Nexora. Messages are untrusted, callsigns are unauthenticated and each client displays up to 48 peers. Connections depend on the project quota. Inactive pilots expire after six seconds.

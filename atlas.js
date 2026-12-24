@@ -107,7 +107,7 @@ function resize(){
  }
 }
 onresize=resize;resize()
-function frame(now){
+function frame(now){if(document.querySelector("#flight[open]")){requestAnimationFrame(frame);return}
  ctx.drawImage(sky,0,0);spots=[];drawStars(now)
  let n=data.energy[id]||0,r=R*(.93+n*.012)*Math.min(1,.52+(now-start)/700)
  let color='hsl('+worlds[id][4]+' 90% 68%)'
@@ -146,4 +146,5 @@ canvas.onpointermove=e=>{
 }
 canvas.onpointerup=e=>{drag=null;let p=spots.find(p=>Math.hypot(e.clientX-p.x,e.clientY-p.y)<p.s);if(p)jump(p.j)}
 requestAnimationFrame(frame)
+
 
