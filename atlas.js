@@ -47,7 +47,7 @@ function panel(history){
  list.replaceChildren()
  for(let item of history?data.log:worlds.map((_,id)=>({id}))){
  let w=worlds[item.id]
- if(!w.slice(0,3).join(' ').toLowerCase().includes(field.value.toLowerCase()))continue
+ if(!w.slice(0,4).join(' ').toLowerCase().includes(field.value.toLowerCase()))continue
  let b=document.createElement('button')
  b.textContent=w[0]+' · '+(history?item.action+' '+new Date(item.time).toLocaleString():w[2])
  b.onclick=()=>jump(item.id);list.append(b)
@@ -64,7 +64,7 @@ function planet(j){
  if(cache.has(j))return cache.get(j)
  const c=document.createElement('canvas');c.width=c.height=640
  const g=c.getContext('2d'),im=g.createImageData(640,640)
- let seed=32+j,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ let seed=hash(worlds[j][1]),rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
  const table=Float32Array.from({length:65536},rand)
  function noise(x,y){
  let a=Math.floor(x),b=Math.floor(y),k=a+b*256
@@ -103,7 +103,7 @@ function resize(){
 }
 onresize=resize;resize()
 function frame(now){
- ctx.drawImage(sky,0,0);spots=[]
+ ctx.drawImage(sky,0,0);spots=[];drawStars(now)
  let n=data.energy[id]||0,r=R*(.93+n*.012)*Math.min(1,.52+(now-start)/700)
  let color='hsl('+worlds[id][4]+' 90% 68%)'
  function globe(j,x,y,s){
@@ -141,3 +141,4 @@ canvas.onpointermove=e=>{
 }
 canvas.onpointerup=e=>{drag=null;let p=spots.find(p=>Math.hypot(e.clientX-p.x,e.clientY-p.y)<p.s);if(p)jump(p.j)}
 requestAnimationFrame(frame)
+
