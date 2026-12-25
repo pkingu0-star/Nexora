@@ -12,6 +12,9 @@ let model={rows:[],events:[]},pilot='Pilot-'+crypto.randomUUID().slice(0,8),sync
 try{model=JSON.parse(localStorage[storageKey]||'null')||model;pilot=localStorage.nexoraPilot||pilot;localStorage.nexoraPilot=pilot}catch{}
 function saveModel(){try{localStorage[storageKey]=JSON.stringify(model)}catch{notice.textContent='Storage unavailable'}}
 function active(){return worlds[id][1]}
+// Community worlds arrive after the static atlas. Restore by domain once,
+ // unless the pilot has already navigated while the first request was pending.
+let resumeEntry=data.log[0]
 let indexed=new Map()
 function details(d=active()){return indexed.get(d)}
 function integrate(){
@@ -22,6 +25,11 @@ function integrate(){
  if(j<0)j=worlds.push([row.domain.split('.')[0],row.domain,'Frontier','Community discovery. Check the address before leaving Nexora.',hash(row.domain)%360])-1
  if(row.hue!=null&&row.hue!==worlds[j][4]){worlds[j][4]=row.hue;cache.delete(j)}
  if(endpoint)data.energy[j]=Math.min(row.energy,12)
+ }
+ if(resumeEntry){
+  const j=worlds.findIndex(w=>w[1]===resumeEntry.domain)
+  if(j>=0&&data.log[0]===resumeEntry)id=j
+  if(j>=0||data.log[0]!==resumeEntry)resumeEntry=null
  }
  show();let row=details()
  $('#visit').disabled=!!row?.dead;$('#boost').disabled=!!row?.dead||(!endpoint&&data.energy[id]>=12)
@@ -37,7 +45,11 @@ function button(text,fn,parent){
  return b
 }
 function input(label){let a=add('input','');a.placeholder=label;a.setAttribute('aria-label',label);return a}
-function travel(domain){jump(worlds.findIndex(w=>w[1]===domain));station.close()}
+function travel(domain){
+ const target=worlds.findIndex(w=>w[1]===domain)
+ if(target<0){notice.textContent='Planet not synced yet. Refresh and try again.';return}
+ jump(target);station.close()
+}
 function logLocal(d,kind){
  model.events.unshift({domain:d,kind,at:new Date().toISOString()});saveModel();burst=performance.now()+2500
 }

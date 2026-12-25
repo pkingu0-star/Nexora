@@ -46,10 +46,14 @@
     method:'POST',headers:{apikey:'sb_publishable_r4n_LSNEzoKgp11owC5xqQ_P65UbcmO','Content-Type':'application/json'},
     body:JSON.stringify({token:token||crypto.randomUUID(),op,target:shared||null,...extra}),signal:AbortSignal.timeout(9500)})
    if(!res.ok)throw Error()
+   const oldDay=db.today,oldMine=mine
    db=await res.json();mine=db.me?.star?db.me:null
    sky=db.pilots.map(p=>({p,h:hash(p.star)}))
    open.textContent='✦ Passport'+(mine&&mine.claimed!==db.today?' •':'')
    if(op==='join'&&!mine)throw Error()
+   // Refresh the open passport only when visible fields change. Keep drafts intact.
+   if(d.open&&tab===0&&(oldDay!==db.today||oldMine?.best!==mine?.best||
+      oldMine?.claimed!==mine?.claimed||oldMine?.star!==mine?.star))render(0)
    return true
   }catch{message('Sync unavailable. Allow browser storage and try again shortly.');return false}
   finally{busy=false}
@@ -188,15 +192,23 @@
   }
   ctx.restore()
  }
+ let pendingStar=shared
  async function pulse(){
   if(document.hidden)return
   if(await sync(token?'pulse':'view')){
-   if(d.open&&[2,3,4].includes(tab))render(tab)
+   if(pendingStar){
+    const p=db.pilots.find(r=>r.star===pendingStar)
+    pendingStar=''
+    launchPassport()
+    if(p){message('');render(5,p)}
+    else message('Shared star unavailable.')
+   }else if(d.open&&[2,3,4].includes(tab))render(tab)
   }
  }
  let best=0
  addEventListener('nx8score',e=>{if(mine)best=Math.max(best,e.detail)})
  setInterval(async()=>{if(mine&&best>mine.best&&!busy)await sync('score',{score:best})},4000)
  setInterval(pulse,30000)
- pulse().then(()=>{if(shared){launchPassport();const p=db.pilots.find(r=>r.star===shared);if(p)render(5,p);else message('Shared star unavailable.')}})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pendingStar)pulse()})
+ pulse()
 })()
