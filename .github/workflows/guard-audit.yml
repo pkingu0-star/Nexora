@@ -1,0 +1,197 @@
+name: Guard - functional audit 4caf958
+on:
+  push:
+    branches: [guard-audit-4caf958]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'pkingu0-star/Nexora' && github.actor == 'pkingu0-star' && github.ref == 'refs/heads/guard-audit-4caf958'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      BASE: 4caf95801bb1fdc82948d185d1d61188d2b5a10e
+      BRANCH: guard/functional-fixes-4caf958
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4caf95801bb1fdc82948d185d1d61188d2b5a10e
+          persist-credentials: false
+      - name: Reproduce five failures on the original source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p tests
+          cat > tests/regression.cjs <<'NODE'
+          const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path')
+          const root=process.argv[2]||'.'
+          const results=[]
+          function test(name,expect,actual){
+           results.push({name,expect,actual,pass:actual===expect})
+          }
+          function env(storage={}){
+           const timers={},events={},nodes=new Map()
+           const gfx=new Proxy({},{get:(_,key)=>key==='createRadialGradient'?()=>({addColorStop(){}}):()=>{}})
+           class El{
+            constructor(){this.style={setProperty(){}};this.children=[];this.textContent='';this.value='';this.open=false}
+            querySelector(key){return get(key)}
+            querySelectorAll(){return []}
+            append(...x){this.children.push(...x);for(const el of x)if(el.id)nodes.set('#'+el.id,el)}
+            replaceChildren(){this.children=[]}
+            setAttribute(){} before(){} after(){} focus(){} close(){this.open=false} showModal(){this.open=true}
+            click(){return this.onclick?.()} getContext(){return gfx}
+           }
+           function get(k){if(!nodes.has(k))nodes.set(k,new El);return nodes.get(k)}
+           let ctx=vm.createContext({localStorage:storage,crypto,console,setTimeout,location:{hash:''},AbortSignal,performance,innerWidth:900,innerHeight:700,devicePixelRatio:1,requestAnimationFrame(){},cancelAnimationFrame(){},setInterval(f,n){timers[n]=f},addEventListener(t,f){events[t]=f},document:{createElement:()=>new El,querySelector:get,body:get('body'),addEventListener(){},hidden:false},fetch:async()=>Response.json({rows:[],events:[]})})
+           ctx.window=ctx
+           const run=code=>vm.runInContext(code,ctx)
+           return {ctx,run,get,timers,events,load:file=>run(fs.readFileSync(path.join(root,file+'.js'),'utf8'))}
+          }
+          const settle=()=>new Promise(r=>setImmediate(r))
+          async function main(){
+           let world={domain:'example.org',energy:1}
+           let a=env({nexora:JSON.stringify({energy:{},log:[{id:16,domain:world.domain}]}),nexoraCloud:JSON.stringify({rows:[world],events:[]})})
+           a.ctx.fetch=async()=>Response.json({rows:[world],events:[]})
+           a.load('atlas');a.run('function hash(){return 1}');a.load('universe');await settle()
+           test('Community planet exists after sync',16,a.run('worlds.findIndex(w=>w[1]==="example.org")'))
+           test('Reopen last visited community planet','example.org',a.run('active()'))
+           a.run('jump(16)');test('Explicit community jump','example.org',a.run('active()'))
+           a.run('jump(0);jump(-1)');test('Wrap to last world','example.org',a.run('active()'))
+           a.run('jump(0); jump(1)');test('Normal atlas navigation','nasa.gov',a.run('active()'))
+           a.ctx.fetch=async(url,opt)=>{if(opt.method==='POST')return Response.json({ok:true});throw Error('temporary outage')}
+           await a.run('change("unavailable.example","add")')
+           a.run('travel("unavailable.example")');test('Missing destination after failed refresh keeps current world','nasa.gov',a.run('active()'))
+           const later=env({nexora:JSON.stringify({energy:{},log:[{id:16,domain:world.domain}]})})
+           later.ctx.fetch=async()=>Response.json({rows:[world],events:[]})
+           later.load('atlas');later.run('function hash(){return 1}');later.load('universe')
+           later.run('jump(1)');await settle()
+           test('Manual navigation wins over late restoration','nasa.gov',later.run('active()'))
+           let b=env()
+           b.ctx.fetch=async()=>Response.json([{id:11,login:'one'},{id:11,login:'one'}]);b.load('stars');await settle()
+           test('Duplicate stars counted once','★ 1',b.get('#stars').textContent)
+           b.ctx.fetch=async()=>{throw Error('offline')};await b.run('syncStars()')
+           test('Offline fallback preserves last count','★ 1',b.get('#stars').textContent)
+           let c=env({nx8key:crypto.randomUUID()})
+           let today='2026-12-24',person={star:crypto.randomUUID(),born:'2026-12-20',days:1,best:0,claimed:today,alias:'',planet:'',hue:150}
+           let ops=[]
+           c.ctx.fetch=async(url,opt)=>{
+            let input=JSON.parse(opt.body);ops.push(input.op)
+            if(input.op==='score')person.best=Math.max(input.score,person.best)
+            return Response.json({today,me:person,pilots:[person],leaders:[],total:1})
+           }
+           c.run('const data={log:[]};function hash(){return 2}');c.load('passport');await settle()
+           c.get('#pass8').click()
+           const body=()=>c.get('#body8').children.map(x=>x.textContent).join(' ')
+           test('Reward marked claimed on same day',true,body().includes('Claimed today'))
+           today='2026-12-25';await c.timers[30000]()
+           test('Server day change received',true,c.get('#pass8').textContent.includes('•'))
+           test('Open passport switches to new reward at midnight',true,body().includes('Daily reward'))
+           c.get('#cosmos8').close();c.get('#pass8').click()
+           test('Reopening passport refreshes reward',true,body().includes('Daily reward'))
+           c.get('#cosmos8').close();c.events.nx8score({detail:100});c.get('#pass8').click()
+           await c.timers[4000]()
+           test('Best score synced',100,person.best)
+           test('Open passport shows latest score after sync',true,body().includes('Arena best 100'))
+           c.get('#cosmos8').close();c.get('#pass8').click()
+           test('Reopening shows new record and Ace',true,body().includes('Arena best 100')&&body().includes('Ace'))
+           c.events.nx8score({detail:20});await c.timers[4000]()
+           test('Lower scores never replace the record',1,ops.filter(x=>x==='score').length)
+           let d=env({nx8key:crypto.randomUUID()})
+           d.ctx.fetch=c.ctx.fetch;d.run('const data={log:[]};function hash(){return 2}')
+           d.ctx.location.hash='#pilot='+person.star;d.ctx.document.hidden=true;d.load('passport');await settle()
+           d.ctx.document.hidden=false;await d.timers[30000]()
+           test('Shared link opened in a background tab resolves when visible',true,d.get('#body8').children.some(n=>n.textContent.startsWith('Visiting')))
+           d.get('#cosmos8').close();await d.timers[30000]()
+           test('A closed shared link stays closed',false,d.get('#cosmos8').open)
+           const e=env({nx8key:crypto.randomUUID()})
+           e.ctx.fetch=c.ctx.fetch;e.run('const data={log:[]};function hash(){return 2}')
+           e.ctx.location.hash='#pilot='+person.star;e.load('passport');await settle()
+           test('Normal shared link resolves',true,e.get('#body8').children.some(n=>n.textContent.startsWith('Visiting')))
+           console.log(JSON.stringify(results,null,2))
+           if(results.some(x=>!x.pass))process.exitCode=1
+          }
+          main().catch(e=>{console.error(e);process.exitCode=2})
+          NODE
+          code=0
+          node tests/regression.cjs > "$RUNNER_TEMP/before.json" || code=$?
+          test "$code" = 1
+          python3 - <<'PY'
+          import json, os
+          results=json.load(open(os.environ['RUNNER_TEMP']+'/before.json'))
+          failed=[i for i,r in enumerate(results) if not r['pass']]
+          assert len(results)==20 and failed==[1,5,11,14,17], failed
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              print('## Original: 15 of 20 passed',file=f)
+              for i in failed: print('- '+results[i]['name'],file=f)
+          PY
+      - name: Apply scoped navigation and passport rules
+        shell: python
+        run: |
+          from pathlib import Path
+          def edit(name,old,new):
+              p=Path(name)
+              src=p.read_text(encoding='utf8')
+              assert src.count(old)==1, name+' source differs'
+              p.write_text(src.replace(old,new),encoding='utf8')
+
+          edit('universe.js','let indexed=new Map()',"""// Community worlds arrive after the static atlas. Restore by domain once,
+           // unless the pilot has already navigated while the first request was pending.
+          let resumeEntry=data.log[0]
+          let indexed=new Map()""")
+          edit('universe.js',' show();let row=details()',""" if(resumeEntry){
+            const j=worlds.findIndex(w=>w[1]===resumeEntry.domain)
+            if(j>=0&&data.log[0]===resumeEntry)id=j
+            if(j>=0||data.log[0]!==resumeEntry)resumeEntry=null
+           }
+           show();let row=details()""")
+          edit('universe.js','function travel(domain){jump(worlds.findIndex(w=>w[1]===domain));station.close()}',"""function travel(domain){
+           const target=worlds.findIndex(w=>w[1]===domain)
+           if(target<0){notice.textContent='Planet not synced yet. Refresh and try again.';return}
+           jump(target);station.close()
+          }""")
+          edit('passport.js',"   db=await res.json();mine=db.me?.star?db.me:null","""   const oldDay=db.today,oldMine=mine
+             db=await res.json();mine=db.me?.star?db.me:null""")
+          edit('passport.js',"   if(op==='join'&&!mine)throw Error()", """   if(op==='join'&&!mine)throw Error()
+             // Refresh the open passport only when visible fields change. Keep drafts intact.
+             if(d.open&&tab===0&&(oldDay!==db.today||oldMine?.best!==mine?.best||
+                oldMine?.claimed!==mine?.claimed||oldMine?.star!==mine?.star))render(0)""")
+          edit('passport.js',' async function pulse(){',""" let pendingStar=shared
+           async function pulse(){""")
+          edit('passport.js','   if(d.open&&[2,3,4].includes(tab))render(tab)',"""   if(pendingStar){
+              const p=db.pilots.find(r=>r.star===pendingStar)
+              pendingStar=''
+              launchPassport()
+              if(p){message('');render(5,p)}
+              else message('Shared star unavailable.')
+             }else if(d.open&&[2,3,4].includes(tab))render(tab)""")
+          edit('passport.js',""" pulse().then(()=>{if(shared){launchPassport();const p=db.pilots.find(r=>r.star===shared);if(p)render(5,p);else message('Shared star unavailable.')}})""",""" document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pendingStar)pulse()})
+           pulse()""")
+          edit('index.html','universe.js?v=6','universe.js?v=9')
+          edit('index.html','passport.js?v=8','passport.js?v=9')
+      - name: Require all checks and verify changed paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tests/regression.cjs > "$RUNNER_TEMP/after.json"
+          for f in *.js; do node --check "$f"; done
+          git add -- index.html universe.js passport.js tests/regression.cjs
+          git diff --cached --check
+          test "$(git diff --cached --name-only | paste -sd, -)" = 'index.html,passport.js,tests/regression.cjs,universe.js'
+          echo '## Proposed: 20 of 20 passed, syntax and file scope verified' >> "$GITHUB_STEP_SUMMARY"
+      - name: Propose the tested commit only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/pkingu0-star/Nexora/commits/main --jq .sha)" = "$BASE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Guard: restore community navigation and refresh passport state'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$BRANCH"
+          gh pr create --repo pkingu0-star/Nexora --base main --head "$BRANCH" \
+            --title 'Guard: fix community planet navigation and stale passport state' \
+            --body "Owner review requested from @pkingu0-star. Restores community planets by domain after sync, prevents missing destinations from jumping to the last planet, refreshes the open passport after UTC rollover and score updates, and resolves shared links after a background load. Bumps affected script cache keys. Run node tests/regression.cjs with Node 22+ to repeat the checks with mocked network, timers and DOM. Original 15/20, proposed 20/20. No database, production workflow or deployment configuration changes. Report: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
